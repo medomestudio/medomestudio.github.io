@@ -23,11 +23,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+:root { --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 body {
   margin: 0;
   background-color: var(--paper);
   /* Quiet handmade-paper tooth: fine, seamless noise at very low strength */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: var(--paper-noise);
   background-size: 240px 240px;
   color: var(--ink);
   font-family: var(--sans);
@@ -389,43 +390,44 @@ body.no-scroll { overflow: hidden; }
 
 /* ═════════════════════════════════════════════════════════════════════════
    HAND-DRAWN INTRO — Yim's viewfinder hands, drifting clouds, cloud button
-   Drawings live in assets/doodles/ (line + fill pairs). Colours come from
+   Drawings live in assets/doodles/ (line drawings, arms extended to run off screen). Colours come from
    the variables below, so the drawings can be recoloured without redrawing.
    ═════════════════════════════════════════════════════════════════════════ */
 :root {
   --doodle-line: var(--accent);
-  --doodle-fill: var(--paper);
   --cloud-line: rgba(43, 89, 195, .55);
 }
 .af.is-hero { opacity: 0; }
 
-/* a drawing = filled shape underneath + its line on top, both as masks */
-.hand i, .cloud { --fill-img: none; --line-img: none; }
-.hand i::before, .hand i::after, .cloud::before, .cloud::after {
-  content: ""; position: absolute; inset: 0;
-  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
+/* each drawing is used as a mask and painted in the site blue */
+.hand i::after, .cloud::after {
+  content: ""; position: absolute; inset: 0; background: var(--doodle-line);
+  -webkit-mask: var(--line-img) center / 100% 100% no-repeat; mask: var(--line-img) center / 100% 100% no-repeat;
 }
-.hand i::before, .cloud::before { display: none; }  /* line drawings only, no fill */
-.hand i::after, .cloud::after { --m: var(--line-img); background: var(--doodle-line); }
 
 /* ── Hands ── each hand's inner corner (where finger meets thumb) sits on a corner of the frame */
 main { overflow-x: clip; }  /* hands may reach past the screen edge without a sideways scroll */
 /* intro sized so both hands and the text fit on a laptop screen */
-.hero { padding-top: clamp(16px, 3vh, 40px); padding-bottom: clamp(90px, 13vh, 150px); }
+.hero { padding-top: clamp(16px, 3vh, 40px); padding-bottom: clamp(70px, 10vh, 110px); }
 .frame { max-width: 900px; padding-top: 28px; padding-bottom: 34px; }
 .hero__title { font-size: clamp(36px, 4.6vw, 66px); margin-bottom: 20px; }
-.hero__sub { margin-bottom: 18px; }
+.hero__sub { margin-bottom: 18px; font-size: clamp(17px, 1.45vw, 20px); text-wrap: balance; }  /* no single word left alone on a line */
+/* the work grid comes up right after the intro; it sits on its own paper so the arms tuck underneath it */
+#work { position: relative; z-index: 3; padding-top: clamp(20px, 3vh, 32px); }
+#work::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw;
+  background-color: var(--paper); background-image: var(--paper-noise); background-size: 240px 240px; }
 .hand {
   position: absolute; width: 0; height: 0; z-index: 2; pointer-events: none;
   --pull: clamp(22px, 4.5vw, 70px);
 }
-.hand i { position: absolute; left: 0; top: 0; display: block; width: clamp(150px, 30vw, 430px); }
+.hand i { position: absolute; left: 0; top: 0; display: block; }
+/* sizes include the long arm; the hand itself is about a third of the drawing */
 .hand--tr { left: 100%; top: clamp(36px, 7vh, 64px); }  /* sits a little lower so the finger clears the menu */
-.hand--tr i { aspect-ratio: 1513 / 1204; translate: -42.2% -63.8%;
-  --fill-img: url("../assets/doodles/hand-tr-fill.png"); --line-img: url("../assets/doodles/hand-tr-line.png"); }
-.hand--bl { left: 0; top: 100%; }
-.hand--bl i { aspect-ratio: 1600 / 1230; translate: -56% -38.5%;
-  --fill-img: url("../assets/doodles/hand-bl-fill.png"); --line-img: url("../assets/doodles/hand-bl-line.png"); }
+.hand--tr i { width: clamp(340px, 68vw, 970px); aspect-ratio: 1551 / 1097; translate: -17% -83.6%;
+  --line-img: url("../assets/doodles/hand-tr-line.png"); }
+.hand--bl { left: 0; top: calc(100% - 90px); }  /* raised so the work section can start sooner */
+.hand--bl i { width: clamp(300px, 60vw, 860px); aspect-ratio: 1588 / 1090; translate: -81.1% -16.6%;
+  --line-img: url("../assets/doodles/hand-bl-line.png"); }
 
 /* the move: hands start close to the lens (nearer the centre, bigger), then pull back to the corners */
 .js .hand { opacity: 0; }
@@ -443,11 +445,11 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
 /* ── Clouds ── three of Yim's clouds, slowly drifting behind the intro */
 .clouds { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .cloud { position: absolute; display: block; --doodle-line: var(--cloud-line); animation: drift var(--t, 18s) ease-in-out infinite alternate; }
-.cloud--1 { --fill-img: url("../assets/doodles/cloud-1-fill.png"); --line-img: url("../assets/doodles/cloud-1-line.png");
+.cloud--1 { --line-img: url("../assets/doodles/cloud-1-line.png");
   aspect-ratio: 1560 / 660; width: clamp(120px, 15vw, 220px); left: -2%; top: 6%; --t: 19s; }
-.cloud--2 { --fill-img: url("../assets/doodles/cloud-3-fill.png"); --line-img: url("../assets/doodles/cloud-3-line.png");
+.cloud--2 { --line-img: url("../assets/doodles/cloud-3-line.png");
   aspect-ratio: 1603 / 568; width: clamp(90px, 11vw, 160px); left: -4%; top: 46%; --t: 23s; animation-delay: -6s; }
-.cloud--3 { --fill-img: url("../assets/doodles/cloud-1-fill.png"); --line-img: url("../assets/doodles/cloud-1-line.png");
+.cloud--3 { --line-img: url("../assets/doodles/cloud-1-line.png");
   aspect-ratio: 1560 / 660; width: clamp(110px, 13vw, 200px); right: -1%; bottom: 10%; --t: 21s; animation-delay: -11s; transform: scaleX(-1); }
 .cloud--3 { animation-name: drift-flip; }
 @keyframes drift { from { translate: -18px 0; } to { translate: 26px -6px; } }
