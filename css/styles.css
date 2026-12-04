@@ -287,7 +287,7 @@ main { position: relative; z-index: 1; }
 }
 .modal__media { aspect-ratio: 16 / 9; background: #1b1916; border-radius: 22px 22px 0 0; overflow: hidden; }
 .modal__media iframe { width: 100%; height: 100%; border: 0; display: block; }
-.modal__img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+.modal__img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .modal__soon {
   height: 100%; display: grid; place-items: center; text-align: center; padding: 24px;
   color: var(--cream); font-family: var(--serif); font-size: clamp(20px, 2.4vw, 28px);
@@ -405,7 +405,7 @@ body.no-scroll { overflow: hidden; }
   content: ""; position: absolute; inset: 0;
   -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
 }
-.hand i::before, .cloud::before { --m: var(--fill-img); background: var(--doodle-fill); }
+.hand i::before, .cloud::before { display: none; }  /* line drawings only, no fill */
 .hand i::after, .cloud::after { --m: var(--line-img); background: var(--doodle-line); }
 
 /* ── Hands ── each hand's inner corner (where finger meets thumb) sits on a corner of the frame */

@@ -140,7 +140,7 @@ window.WORK = [
     role: "A personal illustration.",
     tags: ["Illustration"],
     image: "assets/stills/shavasana.jpg",
-    ratio: "1600:2263"
+    ratio: "1349:1687"
   },
   {
     client: "Personal project",
