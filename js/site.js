@@ -53,18 +53,18 @@
     var li = el("li", "card");
     var btn = el("button", "card__btn");
     btn.type = "button";
-    btn.setAttribute("aria-label", "Play " + item.client + ", " + item.title);
+    btn.setAttribute("aria-label", (item.image ? "View " : "Play ") + item.client + ", " + item.title);
 
     var media = el("div", "card__media");
     media.setAttribute("data-focus", "");
     var first = videoInfo(((item.videos || [])[0] || {}).url);
     // the card keeps the work's own shape: wide, square or portrait
     // (very tall videos are shown as 4:5 on the card so one card doesn't take over the page)
-    var cr = ratioOf(item.coverRatio || ((item.videos || [])[0] || {}).ratio || (first && first.tall ? "9:16" : "16:9"));
+    var cr = ratioOf(item.coverRatio || (item.image && item.ratio) || ((item.videos || [])[0] || {}).ratio || (first && first.tall ? "9:16" : "16:9"));
     cr = Math.max(0.8, Math.min(cr, 16 / 9));
     media.style.setProperty("--cr", cr);
     li.dataset.ratio = cr;
-    var cover = item.still || (first && first.thumb);
+    var cover = item.still || item.image || (first && first.thumb);
     if (cover) {
       var img = el("img");
       img.src = cover;
@@ -95,7 +95,7 @@
       media.appendChild(clip);
       clips.push({ card: btn, clip: clip, media: media });
     }
-    media.appendChild(el("span", "play"));
+    if (!item.image) media.appendChild(el("span", "play"));
     media.appendChild(tagList(item.tags));
 
     var cap = el("div", "card__caption");
@@ -161,6 +161,18 @@
   function showVideo(item, n) {
     var media = document.getElementById("modal-media");
     media.innerHTML = "";
+    if (item.image) {
+      // an illustration: show the picture itself, in its own shape
+      var ir = ratioOf(item.ratio || "1:1");
+      box.style.setProperty("--r", ir);
+      box.classList.toggle("is-tall", ir < 1);
+      box.classList.remove("is-ig");
+      var pic = el("img", "modal__img");
+      pic.src = item.image;
+      pic.alt = item.title;
+      media.appendChild(pic);
+      return;
+    }
     var v = (item.videos || [])[n];
     var info = v && videoInfo(v.url);
     var r = ratioOf((v && v.ratio) || (info && info.tall ? "9:16" : "16:9"));

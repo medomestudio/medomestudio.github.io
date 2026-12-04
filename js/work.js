@@ -24,6 +24,9 @@
             shape with no black bars.
   still   – optional: your own cover picture, e.g. "assets/stills/ikea.jpg".
             Leave it out to use the video's own picture.
+  image   – for an illustration instead of a video: the picture, e.g.
+            "assets/stills/my-drawing.jpg", plus  ratio: "4:5"  (its shape).
+            Leave out  videos  for these.
   preview – optional: a short silent clip that plays on the card when
             someone points at it (or scrolls to it on a phone),
             e.g. "assets/previews/pergami.mp4". Keep the still as well:
@@ -42,12 +45,11 @@ window.WORK = [
     videos: [{ url: "https://drive.google.com/file/d/1Ayja5-D88YeA_VVNEYx3ooBwOItymprQ/view?usp=sharing" }]
   },
   {
-    client: "Pergamon",
-    title: "Impala case study",
-    still: "assets/stills/pergamon-impala.jpg",
-    role: "Director. I wrote the script and idea, ran pre-production, coordinated the film crew, and edited the final video myself.",
-    tags: ["Director", "Pre-production", "Project management", "Editing"],
-    videos: [{ url: "https://drive.google.com/file/d/18mfLx02YJk7QjAQLNFoeVot5rZLGN-Dk/view?usp=sharing" }]
+    client: "Prokope Akademy",
+    title: "YouTube workshop films",
+    role: "I prepared everything from pre-production to post: the idea, script, flow and shooting board. I filmed, recorded the sound and did all the editing.",
+    tags: ["Pre-production", "Filming", "Sound", "Editing"],
+    videos: [{ url: "https://www.youtube.com/watch?v=QnlwHylnptk" }]
   },
   {
     client: "Alignia",
@@ -74,27 +76,12 @@ window.WORK = [
     videos: [{ url: "https://drive.google.com/file/d/1JoowOuRQU64CxA9E301jI8nbdG66mFP8/view?usp=sharing" }]
   },
   {
-    client: "Prokope Akademy",
-    title: "YouTube workshop films",
-    role: "I prepared everything from pre-production to post: the idea, script, flow and shooting board. I filmed, recorded the sound and did all the editing.",
-    tags: ["Pre-production", "Filming", "Sound", "Editing"],
-    videos: [{ url: "https://www.youtube.com/watch?v=QnlwHylnptk" }]
-  },
-  {
     client: "Pergamon",
-    title: "Podcast-style social video series",
-    still: "assets/stills/pergamon-podcast.jpg",
-    role: "I brainstormed the ideas, ran pre-production, filmed and directed the series, and did all the editing.",
-    tags: ["Director", "Pre-production", "Filming", "Editing"],
-    videos: [{ url: "https://drive.google.com/file/d/1imBmZbBrHGCXN7c61X9X7h77Abr3J-Ln/view?usp=sharing" }]
-  },
-  {
-    client: "KLF",
-    title: "Project Thrive",
-    role: "I did the brainstorming and creative direction, animated the whole video and edited it.",
-    tags: ["Creative direction", "Animation", "Editing"],
-    still: "assets/stills/klf.jpg",
-    videos: [{ url: "https://drive.google.com/file/d/1wVrDby1Oc_LcmAv0eyxPTi0E-mxYtZD_/view?usp=sharing", ratio: "9:16" }]
+    title: "Impala case study",
+    still: "assets/stills/pergamon-impala.jpg",
+    role: "Director. I wrote the script and idea, ran pre-production, coordinated the film crew, and edited the final video myself.",
+    tags: ["Director", "Pre-production", "Project management", "Editing"],
+    videos: [{ url: "https://drive.google.com/file/d/18mfLx02YJk7QjAQLNFoeVot5rZLGN-Dk/view?usp=sharing" }]
   },
   {
     client: "Pergamon",
@@ -106,6 +93,22 @@ window.WORK = [
       { label: "Product video", url: "https://drive.google.com/file/d/1TX6JFcpjpSCNd_Z7rZzpyOAmaIj-2R2P/view?usp=sharing" },
       { label: "AI Scan & Chat", url: "https://drive.google.com/file/d/1T991KIzT0l4yM9eTMJNPygDiKGP3l683/view?usp=sharing" }
     ]
+  },
+  {
+    client: "KLF",
+    title: "Project Thrive",
+    role: "I did the brainstorming and creative direction, animated the whole video and edited it.",
+    tags: ["Creative direction", "Animation", "Editing"],
+    still: "assets/stills/klf.jpg",
+    videos: [{ url: "https://drive.google.com/file/d/1wVrDby1Oc_LcmAv0eyxPTi0E-mxYtZD_/view?usp=sharing", ratio: "9:16" }]
+  },
+  {
+    client: "Pergamon",
+    title: "Podcast-style social video series",
+    still: "assets/stills/pergamon-podcast.jpg",
+    role: "I brainstormed the ideas, ran pre-production, filmed and directed the series, and did all the editing.",
+    tags: ["Director", "Pre-production", "Filming", "Editing"],
+    videos: [{ url: "https://drive.google.com/file/d/1imBmZbBrHGCXN7c61X9X7h77Abr3J-Ln/view?usp=sharing" }]
   },
   {
     client: "Pergamon",
@@ -130,5 +133,21 @@ window.WORK = [
     role: "An experiment in creative visual notes for social media, inspired by author Logan Ury.",
     tags: ["Creative direction", "Illustration", "Animation"],
     videos: [{ url: "https://www.instagram.com/reel/C22eFXPxNru/", ratio: "1:1" }]
+  },
+  {
+    client: "Personal project",
+    title: "Shavasana, illustration",
+    role: "A personal illustration.",
+    tags: ["Illustration"],
+    image: "assets/stills/shavasana.jpg",
+    ratio: "1600:2263"
+  },
+  {
+    client: "Personal project",
+    title: "Evanescent Dreams, illustration",
+    role: "A personal illustration.",
+    tags: ["Illustration"],
+    image: "assets/stills/evanescent-dreams.jpg",
+    ratio: "1:1"
   }
 ];
