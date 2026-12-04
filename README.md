@@ -1,6 +1,6 @@
 # MeDoMe Studio: portfolio site
 
-A one-page site, ready for GitHub Pages at https://medomestudios.github.io
+A one-page site, ready for GitHub Pages at https://medomestudio.github.io
 
 ## What's in the folder
 
@@ -44,11 +44,11 @@ To **remove** a project, delete its whole `{ ... },` block. To **reorder**, move
 
 ## Publishing on GitHub Pages (first time)
 
-1. Sign in to GitHub as **medomestudios**.
-2. Click **+** (top right) → **New repository**. Name it exactly `medomestudios.github.io`, set it to **Public**, and click **Create repository**.
+1. Sign in to GitHub as **medomestudio**.
+2. Click **+** (top right) → **New repository**. Name it exactly `medomestudio.github.io`, set it to **Public**, and click **Create repository**.
 3. On the new repo page, click **uploading an existing file**. Drag in **everything inside this folder** (not the folder itself), so that `index.html` sits at the top level. Click **Commit changes**.
 4. Go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-5. Wait 1–2 minutes, then open https://medomestudios.github.io
+5. Wait 1–2 minutes, then open https://medomestudio.github.io
 
 ## Updating later
 
