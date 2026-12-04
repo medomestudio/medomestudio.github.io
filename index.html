@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeDoMe Studios · Video, animation & illustration in Hong Kong</title>
+  <meta name="description" content="MeDoMe Studios is Yim's Hong Kong-based video production studio: film, animation and illustration, from the first idea through to the finished piece.">
+  <meta name="theme-color" content="#F3EFE6">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MeDoMe Studios">
+  <meta property="og:description" content="Hong Kong-based video production across film, animation and illustration.">
+  <meta property="og:image" content="assets/brand/og-image.png">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <!-- Thin playhead along the top: shows how far through the page you are -->
+  <div class="scrub" aria-hidden="true"><span class="scrub__bar"></span></div>
+
+  <!-- Autofocus frame: glides to whatever you look at, like a camera finding focus -->
+  <div class="af" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <!-- Hand-drawn wobble for the service icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  </svg>
+
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="#top" aria-label="MeDoMe Studios, back to top">
+        <img src="assets/brand/medome-studios-wordmark.png" alt="MeDoMe Studios" width="761" height="283">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="pill pill--small js-mail" href="mailto:hello.medome@gmail.com">Start a project with me</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Intro -->
+    <section class="hero">
+      <div class="thirds" aria-hidden="true"></div>
+      <div class="frame" data-focus>
+
+        <h1 class="hero__title">I'm Yim, a Hong Kong-based video producer working across film, animation, and illustration.</h1>
+        <p class="hero__sub">At MeDoMe Studios, I help clients capture and deliver authentic stories with a human touch and real connection, from the first idea through to the finished piece.</p>
+        <div class="hero__actions">
+          <a class="pill js-mail" href="mailto:hello.medome@gmail.com">Start a project with me</a>
+          <a class="link" href="#work">See the work ↓</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section__head">
+        <h2 class="section__title" id="work-title">Work</h2>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="section__head">
+        <h2 class="section__title" id="services-title">What I can make for you</h2>
+      </div>
+      <div class="services">
+        <article class="service" data-focus>
+          <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#rough)"><rect x="9" y="27" width="32" height="22" rx="3" pathLength="1"/><circle cx="17" cy="17" r="7" pathLength="1"/><circle cx="33" cy="17" r="7" pathLength="1"/><path d="M41 33 L55 26 L55 49 L41 43" pathLength="1"/><path d="M15 55 L35 55" pathLength="1"/></g></svg>
+          <h3>End-to-end video production</h3>
+          <p>From brainstorm and script to pre-production, the shoot and post. One person carrying your story the whole way.</p>
+        </article>
+        <article class="service" data-focus>
+          <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#rough)"><rect x="21" y="6" width="22" height="37" rx="4" pathLength="1"/><path d="M29 18 L38 24.5 L29 31 Z" pathLength="1"/><path d="M32 43 L23 58 M32 43 L41 58 M32 43 L32 58" pathLength="1"/></g></svg>
+          <h3>Product &amp; tutorial videos</h3>
+          <p>Clear demos, how-tos and case studies that show what your product does and why it matters.</p>
+        </article>
+        <article class="service" data-focus>
+          <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#rough)"><path d="M6 54 L58 54" pathLength="1"/><path d="M10 50 Q22 8 34 28" pathLength="1" class="dash"/><circle cx="12" cy="44" r="2" pathLength="1"/><circle cx="20" cy="22" r="2.5" pathLength="1"/><circle cx="31" cy="20" r="3" pathLength="1"/><ellipse cx="46" cy="49" rx="8" ry="5" pathLength="1"/><path d="M40 38 L38 34 M46 36 L46 31 M52 38 L54 34" pathLength="1"/></g></svg>
+          <h3>Animation</h3>
+          <p>Motion graphics and hand-drawn animation to explain an idea or bring a brand to life.</p>
+        </article>
+        <article class="service" data-focus>
+          <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#rough)"><path d="M18 50 L46 22 L52 28 L24 56 Z" pathLength="1"/><path d="M18 50 L13 60 L24 56" pathLength="1"/><path d="M41 27 L47 33" pathLength="1"/><path d="M8 20 C12 12 17 26 22 18 S30 14 32 20" pathLength="1"/></g></svg>
+          <h3>Illustration</h3>
+          <p>Custom illustration for brands, campaigns and content, drawn to fit your story.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact__title" id="contact-title">Have a story to tell?</h2>
+      <p class="contact__text">Tell me a little about your project, your timeline and where it will be shown.</p>
+      <a class="pill pill--big js-mail" href="mailto:hello.medome@gmail.com">Start a project with me</a>
+      <p class="contact__mail"><a class="js-mail js-mail-text" href="mailto:hello.medome@gmail.com">hello.medome@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img class="foot__mark" src="assets/brand/zuo-zi-ji.png" alt="做自己" width="400" height="307">
+    <p>MeDoMe Studios · Hong Kong · <span id="year">2026</span></p>
+  </footer>
+
+  <!-- Player / placeholder pop-up -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" type="button" data-close aria-label="Close">×</button>
+      <div class="modal__media" id="modal-media"></div>
+      <div class="modal__meta">
+        <div class="modal__parts" id="modal-parts" role="group" aria-label="Choose a video" hidden></div>
+        <p class="modal__client" id="modal-client"></p>
+        <h3 class="modal__title" id="modal-title"></h3>
+        <p class="modal__role" id="modal-role" hidden></p>
+        <ul class="tags tags--plain" id="modal-tags"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/work.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
