@@ -409,13 +409,18 @@ body.no-scroll { overflow: hidden; }
 .hand i::after, .cloud::after, .pill--cloud::after { --m: var(--line-img); background: var(--doodle-line); }
 
 /* ── Hands ── each hand's inner corner (where finger meets thumb) sits on a corner of the frame */
-.hero { overflow-x: clip; }
+main { overflow-x: clip; }  /* hands may reach past the screen edge without a sideways scroll */
+/* intro sized so both hands and the text fit on a laptop screen */
+.hero { padding-top: clamp(16px, 3vh, 40px); padding-bottom: clamp(90px, 13vh, 150px); }
+.frame { max-width: 900px; padding-top: 28px; padding-bottom: 34px; }
+.hero__title { font-size: clamp(36px, 4.6vw, 66px); margin-bottom: 20px; }
+.hero__sub { margin-bottom: 18px; }
 .hand {
   position: absolute; width: 0; height: 0; z-index: 2; pointer-events: none;
   --pull: clamp(22px, 4.5vw, 70px);
 }
-.hand i { position: absolute; left: 0; top: 0; display: block; width: clamp(170px, 38vw, 560px); }
-.hand--tr { left: 100%; top: 0; }
+.hand i { position: absolute; left: 0; top: 0; display: block; width: clamp(150px, 30vw, 430px); }
+.hand--tr { left: 100%; top: clamp(36px, 7vh, 64px); }  /* sits a little lower so the finger clears the menu */
 .hand--tr i { aspect-ratio: 1513 / 1204; translate: -42.2% -63.8%;
   --fill-img: url("../assets/doodles/hand-tr-fill.png"); --line-img: url("../assets/doodles/hand-tr-line.png"); }
 .hand--bl { left: 0; top: 100%; }
@@ -451,7 +456,7 @@ body.no-scroll { overflow: hidden; }
 /* ── Cloud button ── the main call to action in the intro */
 .pill.pill--cloud {
   position: relative; isolation: isolate; background: none; box-shadow: none; border-radius: 0;
-  width: 236px; aspect-ratio: 1424 / 545; padding: 15% 0 0; color: var(--on-accent);
+  box-sizing: border-box; width: 240px; height: 92px; padding: 24px 0 0; color: var(--on-accent);
   --fill-img: url("../assets/doodles/cloud-2-fill.png"); --line-img: url("../assets/doodles/cloud-2-line.png");
   --doodle-fill: var(--accent); --doodle-line: var(--accent-deep);
   transition: transform .35s cubic-bezier(.3,1.5,.5,1);
@@ -463,10 +468,10 @@ body.no-scroll { overflow: hidden; }
 .pill--cloud:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 6px; border-radius: 30px; }
 
 @media (max-width: 760px) {
-  .cloud--1 { top: 0; left: auto; right: 4%; }
-  .cloud--2 { display: none; }
-  .cloud--3 { bottom: 2%; }
-  .pill.pill--cloud { width: 214px; }
+  .cloud--1 { display: none; }
+  .cloud--2 { display: block; left: auto; right: -6%; top: 58%; }
+  .cloud--3 { bottom: 4%; }
+  .pill.pill--cloud { width: 204px; height: 78px; padding-top: 20px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .hand { opacity: 1; }
