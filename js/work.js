@@ -36,6 +36,7 @@ window.WORK = [
   {
     client: "Pergamon",
     title: "Human Driven brand film",
+    still: "assets/stills/pergamon-human-driven.jpg",
     role: "Project manager and director. I led pre-production and the idea, directed the shoot, brought in the producers, crew and editors, and guided the edit through revisions.",
     tags: ["Director", "Pre-production", "Project management"],
     videos: [{ url: "https://drive.google.com/file/d/1Ayja5-D88YeA_VVNEYx3ooBwOItymprQ/view?usp=sharing" }]
@@ -43,6 +44,7 @@ window.WORK = [
   {
     client: "Pergamon",
     title: "Impala case study",
+    still: "assets/stills/pergamon-impala.jpg",
     role: "Director. I wrote the script and idea, ran pre-production, coordinated the film crew, and edited the final video myself.",
     tags: ["Director", "Pre-production", "Project management", "Editing"],
     videos: [{ url: "https://drive.google.com/file/d/18mfLx02YJk7QjAQLNFoeVot5rZLGN-Dk/view?usp=sharing" }]
@@ -81,6 +83,7 @@ window.WORK = [
   {
     client: "Pergamon",
     title: "Podcast-style social video series",
+    still: "assets/stills/pergamon-podcast.jpg",
     role: "I brainstormed the ideas, ran pre-production, filmed and directed the series, and did all the editing.",
     tags: ["Director", "Pre-production", "Filming", "Editing"],
     videos: [{ url: "https://drive.google.com/file/d/1imBmZbBrHGCXN7c61X9X7h77Abr3J-Ln/view?usp=sharing" }]
