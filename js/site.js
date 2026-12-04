@@ -286,6 +286,8 @@
     af.style.setProperty("--w", (r.width + pad * 2) + "px");
     af.style.setProperty("--h", (r.height + pad * 2) + "px");
     af.classList.add("on");
+    // on the intro the drawn hands do the framing, so the corner marks step aside
+    af.classList.toggle("is-hero", target.classList.contains("frame"));
     if (target !== current) {
       current = target;
       af.classList.remove("lock");
