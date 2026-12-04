@@ -1,4 +1,4 @@
-# MeDoMe Studios: portfolio site
+# MeDoMe Studio: portfolio site
 
 A one-page site, ready for GitHub Pages at https://medomestudios.github.io
 

@@ -48,6 +48,14 @@ window.WORK = [
     videos: [{ url: "https://drive.google.com/file/d/18mfLx02YJk7QjAQLNFoeVot5rZLGN-Dk/view?usp=sharing" }]
   },
   {
+    client: "Alignia",
+    title: "AI training workshop, event and testimonial video",
+    still: "assets/stills/alignia.jpg",
+    role: "I ran the project from brainstorm to delivery: the creative plan, finding and briefing the crew who filmed the workshop, the edit and all the client follow-up.",
+    tags: ["Creative direction", "Pre-production", "Project management", "Editing"],
+    videos: [{ url: "https://drive.google.com/file/d/167yhB_qw0KgMATBZx5lITRPffaeeWOK9/view?usp=sharing" }]
+  },
+  {
     client: "Prokope Akademy",
     title: "Make Your Journey Matter, brand animation",
     role: "I did the brainstorming and creative direction, animated the whole film and edited it.",

@@ -1,4 +1,4 @@
-/* MeDoMe Studios — page behaviour. You shouldn't need to edit this file. */
+/* MeDoMe Studio — page behaviour. You shouldn't need to edit this file. */
 (function () {
   "use strict";
 
