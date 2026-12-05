@@ -14,7 +14,7 @@
   --grid: rgba(17, 17, 17, 0.07);
 
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
-  --sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --max: 1180px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -439,9 +439,9 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
 .hand--tr { --dx: -1; --dy: 1; }
 .hand--bl { --dx: 1; --dy: -1; }
 @keyframes hand-in {
-  0%   { opacity: 0; translate: calc(var(--dx) * var(--pull) * 1.6) calc(var(--dy) * var(--pull) * 1.6); scale: 1.18; }
+  0%   { opacity: 0; translate: calc(var(--dx) * var(--pull) * 1.6) calc(var(--dy) * var(--pull) * 1.6); scale: var(--s0, 1.18); }
   25%  { opacity: 1; }
-  55%  { translate: calc(var(--dx) * var(--pull) * .9) calc(var(--dy) * var(--pull) * .9); scale: 1.1; }
+  55%  { translate: calc(var(--dx) * var(--pull) * .9) calc(var(--dy) * var(--pull) * .9); scale: var(--s1, 1.1); }
   100% { opacity: 1; translate: 0 0; scale: 1; }
 }
 @keyframes hand-idle { from { rotate: 0deg; } to { rotate: calc(var(--dx) * 1.4deg); } }
@@ -460,7 +460,7 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
 @keyframes drift-flip { from { translate: 20px 0; } to { translate: -24px -5px; } }
 
 /* ── Cloud button ── the normal blue button, with two round puffs on top, like a simple cloud icon */
-.pill.pill--cloud { position: relative; isolation: isolate; padding: 16px 26px 15px; margin-top: 18px; }
+.pill.pill--cloud { position: relative; isolation: isolate; padding: 16px 26px 15px; }
 .pill--cloud::before, .pill--cloud::after {
   content: ""; position: absolute; z-index: -1; border-radius: 50%; background: inherit; pointer-events: none;
 }
@@ -483,11 +483,62 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
 @media (max-width: 760px) {
   .hero { text-align: center; padding-bottom: 70px; }
   .hero__title, .hero__sub { margin-left: auto; margin-right: auto; }
-  .hero__actions { justify-content: center; margin-top: 108px; }
+  .hero__actions { justify-content: center; margin-top: 126px; }
   .hand--bl { left: 26px; top: auto; margin-top: 6px; }  /* top:auto = right under the text */
   .hand--bl i { width: 88vw; }
   /* top hand comes in from the corner so the wrist and a bit of arm show */
-  .frame { padding-top: 70px; }  /* room above the title for the top hand and its wrist */
-  .hand--tr { left: calc(100% - 45px); top: 26px; }
+  .frame { padding-top: 104px; }  /* room above the title for the top hand and its wrist */
+  .hand--tr { left: calc(100% - 45px); top: 58px; }
   .hand--tr i { width: 88vw; }
+}
+
+/* ── Menu and hero polish ── one type family (Source Serif 4 + its sister Source Sans 3),
+   a touch more letter spacing on small labels, menu links and button on one centre line */
+.nav { align-items: center; }
+.nav a { font-size: 16px; letter-spacing: .01em; line-height: 1; padding: 7px 0; border-top: 1px solid transparent; }
+.pill { letter-spacing: .01em; }
+.link { font-size: 16px; letter-spacing: .01em; }
+
+/* laptop and larger: intro sits lower, the top hand clears the menu, the hands start their move
+   outside the text, more air between the paragraph and the cloud button, both buttons on one line */
+@media (min-width: 761px) {
+  .hero { padding-top: clamp(40px, 8vh, 84px); }
+  .hand--tr { top: clamp(56px, 9vh, 84px); }
+  .hand { --pull: clamp(12px, 1.8vw, 28px); --s0: 1.06; --s1: 1.03; }  /* a gentler move-in that stays clear of the text */
+  .hero__sub { margin-bottom: 64px; }
+}
+
+/* menu, buttons and "See the work" in the same serif as the intro, so the top of the page reads as one voice */
+.nav a, .pill, .link { font-family: var(--serif); font-weight: 500; letter-spacing: 0; }
+.nav a { font-size: 17px; }
+
+/* ═════════════════════════════════════════════════════════════════════════
+   LAYOUT FROM YIM'S FIGMA ARRANGEMENT (Dec 2026)
+   Measured from the "Hero – drag to arrange" frames: laptop 1440 and phone 393.
+   Hands: the anchor is still the finger-thumb corner; the tilt is a fixed turn around that corner.
+   ═════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 761px) {
+  .hero { padding-top: calc(clamp(40px, 8vh, 84px) + 4px); padding-bottom: 20px; }
+  .hero__title { margin-bottom: 41px; }
+  .hero__sub { margin-bottom: 81px; }
+  #work { padding-top: 55px; }
+  .hand--tr { left: calc(100% - 11px); top: 110px; }
+  .hand--tr i { width: clamp(372px, 74.5vw, 1062px); transform: rotate(5.67deg); }
+  .hand--bl { left: -4px; top: calc(100% - 192px); }
+  .hand--bl i { width: clamp(326px, 65vw, 935px); transform: rotate(12.15deg); }
+  .cloud--1 { left: 5.25%; top: 7.64%; }
+  .cloud--2 { left: -5%; top: 39.4%; }
+  .cloud--3 { right: -2.98%; bottom: 26.06%; }
+}
+@media (max-width: 760px) {
+  .hero { padding-bottom: 61px; }
+  .frame { padding-top: 91px; }
+  .hero__title { margin-bottom: 32px; position: relative; left: -12px; }
+  .hero__actions { margin-top: 138px; row-gap: 23px; }
+  .hand--tr { left: calc(100% - 42px); top: 68px; }
+  .hand--tr i { transform: rotate(-2.32deg); }
+  .hand--bl { left: 31px; margin-top: 31px; }
+  .hand--bl i { width: 91.5vw; transform: rotate(-20.93deg); }
+  .cloud--2 { display: none; }
+  .cloud--3 { left: 8.4%; right: auto; top: 5.4%; bottom: auto; width: 93px; }
 }
