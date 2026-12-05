@@ -475,25 +475,9 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
   .js .hero.in .hand, .cloud { animation: none !important; }
 }
 
-/* ── Viewfinder marks ── a quiet camera hint behind the intro: two corner brackets
-   (the hands make the other two corners), a focus circle and a small square in the middle */
-.vf { position: absolute; z-index: -1; pointer-events: none; inset: 0; color: var(--accent); opacity: .32;
-  --c: clamp(18px, 2.4vw, 30px); --lw: 1.75px;
-  background:
-    linear-gradient(currentColor, currentColor) left top / var(--c) var(--lw) no-repeat,
-    linear-gradient(currentColor, currentColor) left top / var(--lw) var(--c) no-repeat,
-    linear-gradient(currentColor, currentColor) right bottom / var(--c) var(--lw) no-repeat,
-    linear-gradient(currentColor, currentColor) right bottom / var(--lw) var(--c) no-repeat; }
-.vf::before, .vf::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border: var(--lw) solid currentColor; }
-.vf::before { width: clamp(150px, 22vw, 300px); aspect-ratio: 1; border-radius: 50%; }
-.vf::after { width: clamp(24px, 3vw, 40px); aspect-ratio: 1; }
-.js .vf { opacity: 0; transition: opacity 1.4s ease .6s; }
-.js .hero.in .vf { opacity: .32; }
-
 /* phones: no room beside the text, so the bottom hand sits under the buttons instead of behind them */
 @media (max-width: 760px) {
   .hero { padding-bottom: 120px; }
   .hand--bl { left: 52px; top: calc(100% + 6px); }
   .hand--bl i { width: 92vw; }
-  .vf { inset: 8px 4px; }
 }
