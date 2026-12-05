@@ -522,7 +522,7 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
   .hero__title { margin-bottom: 41px; }
   .hero__sub { margin-bottom: 81px; }
   #work { padding-top: 55px; }
-  .hand--tr { left: calc(100% - 11px); top: 110px; }
+  .hand--tr { left: calc(100% + 56px); top: 88px; }  /* moved out from the headline (Safari wraps it wider) */
   .hand--tr i { width: clamp(372px, 74.5vw, 1062px); transform: rotate(5.67deg); }
   .hand--bl { left: -4px; top: calc(100% - 192px); }
   .hand--bl i { width: clamp(326px, 65vw, 935px); transform: rotate(12.15deg); }
@@ -537,7 +537,7 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
   .hero__actions { margin-top: 138px; row-gap: 23px; }
   .hand--tr { left: calc(100% - 42px); top: 68px; }
   .hand--tr i { transform: rotate(-2.32deg); }
-  .hand--bl { left: 31px; margin-top: 31px; }
+  .hand--bl { left: 31px; margin-top: 6px; }  /* raised to clear the cloud button */
   .hand--bl i { width: 91.5vw; transform: rotate(-20.93deg); }
   .cloud--2 { display: none; }
   .cloud--3 { left: 8.4%; right: auto; top: 5.4%; bottom: auto; width: 93px; }
