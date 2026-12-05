@@ -431,7 +431,11 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
 
 /* the move: hands start close to the lens (nearer the centre, bigger), then pull back to the corners */
 .js .hand { opacity: 0; }
-.js .hero.in .hand { animation: hand-in 1.9s cubic-bezier(.25,.75,.2,1) .25s both, hand-idle 5.5s ease-in-out 2.2s infinite alternate; }
+.js .hero.in .hand { animation: hand-in 1.9s cubic-bezier(.25,.75,.2,1) .25s both; }
+/* the slow sway runs on the drawing, not the anchor: Safari hides the hand when both run on one element */
+.js .hero.in .hand i { animation: hand-idle 5.5s ease-in-out 2.2s infinite alternate; }
+.hand--tr i { transform-origin: 17% 83.6%; }
+.hand--bl i { transform-origin: 81.1% 16.6%; }
 .hand--tr { --dx: -1; --dy: 1; }
 .hand--bl { --dx: 1; --dy: -1; }
 @keyframes hand-in {
@@ -472,12 +476,18 @@ main { overflow-x: clip; }  /* hands may reach past the screen edge without a si
 }
 @media (prefers-reduced-motion: reduce) {
   .js .hand { opacity: 1; }
-  .js .hero.in .hand, .cloud { animation: none !important; }
+  .js .hero.in .hand, .js .hero.in .hand i, .cloud { animation: none !important; }
 }
 
-/* phones: no room beside the text, so the bottom hand sits under the buttons instead of behind them */
+/* phones: the two hands frame the centred intro text; the buttons sit below the frame */
 @media (max-width: 760px) {
-  .hero { padding-bottom: 120px; }
-  .hand--bl { left: 52px; top: calc(100% + 6px); }
-  .hand--bl i { width: 92vw; }
+  .hero { text-align: center; padding-bottom: 70px; }
+  .hero__title, .hero__sub { margin-left: auto; margin-right: auto; }
+  .hero__actions { justify-content: center; margin-top: 108px; }
+  .hand--bl { left: 26px; top: auto; margin-top: 6px; }  /* top:auto = right under the text */
+  .hand--bl i { width: 88vw; }
+  /* top hand comes in from the corner so the wrist and a bit of arm show */
+  .frame { padding-top: 70px; }  /* room above the title for the top hand and its wrist */
+  .hand--tr { left: calc(100% - 45px); top: 26px; }
+  .hand--tr i { width: 88vw; }
 }
